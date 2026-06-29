@@ -1,0 +1,9 @@
+-- repair_block.script
+-- Overrides npc_is_tech so the mechanic's repair/upgrade window never opens.
+-- Instead shows "Cannot, I'm busy" notification.
+
+function on_game_start()
+	dialogs.npc_is_tech = function(a, b)
+		actor_menu.set_msg(1, game.translate_string("st_mechanic_busy"), 3000)
+	end
+end
